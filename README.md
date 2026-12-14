@@ -31,6 +31,16 @@ Das Skript erkennt eingebaute Leser selbst und sammelt deren Protokolle mit (all
 
 Das iPhone auf das NFC-Symbol legen (meist an der Handballenauflage) und liegen lassen, bis der Versuch vorbei ist.
 
+## Schnellstart ohne Download
+
+PowerShell öffnen (Startmenü › „PowerShell“, Adminrechte sind nicht nötig), diese Zeile einfügen und Enter drücken:
+
+```powershell
+iwr -useb https://raw.githubusercontent.com/alexfriedl/windows-fido-logs/master/collect-fido-logs.ps1 -OutFile $env:TEMP\fido.ps1; powershell -ep bypass -File $env:TEMP\fido.ps1
+```
+
+Danach die Adminabfrage bestätigen und im neuen Fenster weitermachen wie unten ab Schritt 3. Alle Fragen lassen sich mit Enter beantworten.
+
 ## Benutzen
 
 1. Repo auf den Windows-Rechner holen: auf GitHub angemeldet **Code › Download ZIP** und entpacken oder `gh repo clone alexfriedl/windows-fido-logs`.
