@@ -12,20 +12,31 @@ Sammelt auf einem Windows-Rechner alle Protokolle, die man braucht, um einen Ver
 
 | Datei | Inhalt |
 |---|---|
-| `webauthn` | Was Windows mit dem Schlüssel gemacht hat und welche Fehlermeldung kam |
-| `smartcard-deviceenum` | Wann Windows die Karte erkannt und wieder losgelassen hat |
-| `pnp` | An- und Abmeldungen von Geräten, also ob Lesegerät oder Karte zwischendurch weg waren |
-| `system-scardsvr` | Meldungen des Smartcard-Dienstes |
-| `info.txt` | Zeitraum, deine Notiz, Windows- und Browser-Version, Lesegeräte, Dienste |
+| `webauthn_operational` | Was Windows mit dem Schlüssel gemacht hat und welche Fehlermeldung kam |
+| `smartcard-deviceenum_operational` | Wann Windows die Karte erkannt und wieder losgelassen hat |
+| `kernel-pnp_*` | An- und Abmeldungen von Geräten, also ob Lesegerät oder Karte zwischendurch weg waren |
+| `proximity-*`, `nfc-*` u. a. | NFC-Stack von Windows, wichtig bei eingebauten Lesern (je nach Rechner unterschiedlich viele) |
+| `system-smartcard-service` | Meldungen des Smartcard-Dienstes |
+| `info.txt` | Zeitraum, Notiz, Windows-, BIOS- und Browser-Version, Rechnermodell, NFC- und Smartcard-Geräte mit Treiberversion vor und nach dem Versuch, Dienste |
 
 6. Packt alles in `fido-logs-<Datum>-<Uhrzeit>.zip` auf dem Desktop und zeigt die Datei im Explorer.
+
+## Eingebauter NFC-Leser (z. B. Dell Precision/Latitude)
+
+Das Skript erkennt eingebaute Leser selbst und sammelt deren Protokolle mit (alle Kanäle zu NFC, Proximity, SmartCard, WebAuthN). Damit Windows den eingebauten Leser für FIDO nutzt, muss er als Smartcard-Lesegerät auftauchen. Das Skript zeigt am Anfang alle gefundenen Geräte und warnt, wenn keins da ist. Dann prüfen:
+
+- NFC im BIOS eingeschaltet
+- Windows-Einstellungen › Netzwerk und Internet › Flugzeugmodus: NFC an
+- Treiber des Herstellers installiert, bei Dell der ControlVault-Treiber (Dell SupportAssist oder dell.com/support)
+
+Das iPhone auf das NFC-Symbol legen (meist an der Handballenauflage) und liegen lassen, bis der Versuch vorbei ist.
 
 ## Benutzen
 
 1. Repo auf den Windows-Rechner holen: auf GitHub angemeldet **Code › Download ZIP** und entpacken oder `gh repo clone alexfriedl/windows-fido-logs`.
-2. `run.cmd` doppelklicken.
+2. `run.cmd` doppelklicken. Kam das Repo als ZIP per Mail oder Chat, die ZIP vor dem Entpacken mit Rechtsklick › Eigenschaften › **Zulassen** freigeben, sonst warnt Windows beim Start.
 3. Am iPhone Einstellungen › Diagnose einschalten.
-4. Versuch machen, im Skript Enter drücken und den Anweisungen folgen.
+4. Wenn das Skript „Jetzt den Versuch machen“ zeigt: **selbst** Chrome oder Edge öffnen, webauthn.io aufrufen, Registrieren (oder Anmelden), „Sicherheitsschlüssel“ wählen und das iPhone auflegen. Danach im Skript Enter drücken und den Anweisungen folgen.
 5. Die ZIP-Datei zusammen mit dem Diagnose-Export vom iPhone schicken.
 
 Ohne Browser-Schritt: `run.cmd -NoBrowser`.
