@@ -107,17 +107,24 @@ $devicesAfter = @(Get-NfcDevices)
 
 $note = Read-Host 'Kurz notieren, was passiert ist (optional, Enter zum Überspringen)'
 
+# Das Chrome-Protokoll ist nur eine Ergänzung: Den CTAP-Verkehr enthält schon das WebAuthN-Protokoll von Windows.
+$wantBrowser = $false
 if (-not $NoBrowser) {
     Write-Host ''
+    $answer = Read-Host 'Zusätzlich das Chrome-Protokoll speichern? Meist nicht nötig. (j/N)'
+    $wantBrowser = $answer -match '^\s*(j|ja|y|yes)\s*$'
+}
+if ($wantBrowser) {
     # Chrome öffnet chrome://-Seiten nicht, wenn man sie beim Start übergibt. Deshalb von Hand in die Adresszeile.
     Set-Clipboard -Value 'chrome://device-log'
-    Write-Host 'Browser-Protokoll:' -ForegroundColor Green
-    Write-Host '  1. Im Browser einen neuen Tab öffnen (Strg+T).'
-    Write-Host '  2. In die Adresszeile chrome://device-log einfügen (steht schon in der Zwischenablage, Strg+V) und Enter.'
-    Write-Host '     In Edge stattdessen edge://device-log eintippen.'
-    Write-Host "  3. Mit Strg+S als 'device-log.html' in diesen Ordner speichern:"
+    Write-Host ''
+    Write-Host 'Chrome-Protokoll speichern:' -ForegroundColor Green
+    Write-Host '  1. In Chrome einen neuen Tab öffnen (Strg+T).'
+    Write-Host '  2. In die Adresszeile einfügen (Strg+V) und Enter. Die Adresse chrome://device-log steht schon in der Zwischenablage.'
+    Write-Host '     Das ist eine Chrome-interne Seite, keine Google-Suche. In Edge stattdessen edge://device-log eintippen.'
+    Write-Host '  3. Auf dieser Seite Strg+S drücken und in diesen Ordner speichern, Dateiname device-log.html:'
     Write-Host "     $out"
-    Read-Host 'Nach dem Speichern Enter drücken (oder einfach Enter zum Überspringen)'
+    Read-Host 'Nach dem Speichern Enter drücken'
 }
 
 Write-Host ''

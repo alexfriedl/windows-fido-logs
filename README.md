@@ -7,7 +7,7 @@ Sammelt auf einem Windows-Rechner alle Protokolle, die man braucht, um einen Ver
 1. Startet sich als Administrator neu (Windows fragt einmal nach).
 2. Zeigt die gefundenen NFC- und Smartcard-Geräte und schaltet alle Protokolle zu WebAuthN, Smartcard, NFC und Proximity ein. Sie sind ab Werk oft aus.
 3. Wartet, bis du den Versuch gemacht hast und Enter drückst.
-4. Bittet dich, `chrome://device-log` in einem neuen Tab zu öffnen (die Adresse liegt schon in der Zwischenablage, in Edge `edge://device-log`). Die Seite speicherst du mit Strg+S als `device-log.html` in den angezeigten Ordner.
+4. Fragt, ob du zusätzlich das Chrome-Protokoll speichern willst. Meist ist das nicht nötig, Enter überspringt es. Mit `j` erklärt das Skript, wie du `chrome://device-log` in einem neuen Tab öffnest (die Adresse liegt dann schon in der Zwischenablage) und mit Strg+S als `device-log.html` speicherst.
 5. Exportiert alle Einträge ab Start des Skripts, jeweils als `.evtx` und lesbar als `.txt`:
 
 | Datei | Inhalt |
@@ -39,7 +39,7 @@ Das iPhone auf das NFC-Symbol legen (meist an der Handballenauflage) und liegen 
 4. Wenn das Skript „Jetzt den Versuch machen“ zeigt: **selbst** Chrome oder Edge öffnen, webauthn.io aufrufen, Registrieren (oder Anmelden), „Sicherheitsschlüssel“ wählen und das iPhone auflegen. Danach im Skript Enter drücken und den Anweisungen folgen.
 5. Die ZIP-Datei zusammen mit dem Diagnose-Export vom iPhone schicken.
 
-Ohne Browser-Schritt: `run.cmd -NoBrowser`.
+Ohne die Frage nach dem Chrome-Protokoll: `run.cmd -NoBrowser`.
 
 ## Von Hand
 
