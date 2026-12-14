@@ -1,6 +1,6 @@
 # windows-fido-logs
 
-Sammelt auf einem Windows-Rechner alle Protokolle, die man braucht, um einen Versuch mit einem FIDO/NFC-Sicherheitsschlüssel (z. B. PasskeyGuard auf dem iPhone am USB-Lesegerät) nachzuvollziehen.
+Sammelt auf einem Windows-Rechner alle Protokolle, die man braucht, um einen Versuch mit einem FIDO/NFC-Sicherheitsschlüssel (z. B. ein iPhone als Schlüssel am USB-Lesegerät) nachzuvollziehen.
 
 ## Was das Skript macht
 
@@ -35,9 +35,9 @@ Das iPhone auf das NFC-Symbol legen (meist an der Handballenauflage) und liegen 
 
 1. Repo auf den Windows-Rechner holen: auf GitHub angemeldet **Code › Download ZIP** und entpacken oder `gh repo clone alexfriedl/windows-fido-logs`.
 2. `run.cmd` doppelklicken. Kam das Repo als ZIP per Mail oder Chat, die ZIP vor dem Entpacken mit Rechtsklick › Eigenschaften › **Zulassen** freigeben, sonst warnt Windows beim Start.
-3. Am iPhone Einstellungen › Diagnose einschalten.
+3. Hat die App auf dem iPhone ein Diagnose-Protokoll, dieses einschalten.
 4. Wenn das Skript „Jetzt den Versuch machen“ zeigt: **selbst** Chrome oder Edge öffnen, webauthn.io aufrufen, Registrieren (oder Anmelden), „Sicherheitsschlüssel“ wählen und das iPhone auflegen. Danach im Skript Enter drücken und den Anweisungen folgen.
-5. Die ZIP-Datei zusammen mit dem Diagnose-Export vom iPhone schicken.
+5. Die ZIP-Datei schicken, gegebenenfalls zusammen mit dem Diagnose-Export der App.
 
 Ohne die Frage nach dem Chrome-Protokoll: `run.cmd -NoBrowser`.
 

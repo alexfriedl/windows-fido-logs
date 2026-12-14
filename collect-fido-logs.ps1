@@ -97,7 +97,7 @@ $startLocal = Get-Date
 
 Write-Host ''
 Write-Host 'Jetzt den Versuch machen:' -ForegroundColor Green
-Write-Host '  1. Am iPhone in PasskeyGuard Einstellungen > Diagnose einschalten.'
+Write-Host '  1. Hat die App auf dem iPhone ein Diagnose-Protokoll, dieses einschalten.'
 Write-Host '  2. Im Browser z. B. webauthn.io öffnen, Registrieren oder Anmelden, "Sicherheitsschlüssel" wählen.'
 Write-Host '  3. iPhone auf das Lesegerät legen und liegen lassen, bis der Versuch vorbei ist.'
 Write-Host '     Eingebauter Leser: Das NFC-Feld ist meist an der Handballenauflage markiert.'
@@ -185,6 +185,6 @@ Compress-Archive -Path (Join-Path $out '*') -DestinationPath $zip -Force
 
 Write-Host ''
 Write-Host "Fertig: $zip" -ForegroundColor Green
-Write-Host 'Die ZIP-Datei zusammen mit dem Diagnose-Export vom iPhone schicken.'
+Write-Host 'Die ZIP-Datei schicken, gegebenenfalls zusammen mit dem Diagnose-Export der App.'
 Start-Process explorer.exe -ArgumentList "/select,`"$zip`""
 Read-Host 'Enter zum Schließen'
