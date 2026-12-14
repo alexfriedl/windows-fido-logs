@@ -5,9 +5,9 @@ Sammelt auf einem Windows-Rechner alle Protokolle, die man braucht, um einen Ver
 ## Was das Skript macht
 
 1. Startet sich als Administrator neu (Windows fragt einmal nach).
-2. Schaltet die Protokolle `WebAuthN/Operational` und `SmartCard-DeviceEnum/Operational` ein. Sie sind ab Werk oft aus.
+2. Zeigt die gefundenen NFC- und Smartcard-Geräte und schaltet alle Protokolle zu WebAuthN, Smartcard, NFC und Proximity ein. Sie sind ab Werk oft aus.
 3. Wartet, bis du den Versuch gemacht hast und Enter drückst.
-4. Öffnet `chrome://device-log` (sonst `edge://device-log`). Die Seite speicherst du mit Strg+S als `device-log.html` in den angezeigten Ordner.
+4. Bittet dich, `chrome://device-log` in einem neuen Tab zu öffnen (die Adresse liegt schon in der Zwischenablage, in Edge `edge://device-log`). Die Seite speicherst du mit Strg+S als `device-log.html` in den angezeigten Ordner.
 5. Exportiert alle Einträge ab Start des Skripts, jeweils als `.evtx` und lesbar als `.txt`:
 
 | Datei | Inhalt |

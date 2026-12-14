@@ -109,18 +109,14 @@ $note = Read-Host 'Kurz notieren, was passiert ist (optional, Enter zum Überspr
 
 if (-not $NoBrowser) {
     Write-Host ''
-    Write-Host 'Browser-Protokoll: Die Seite device-log öffnet sich gleich.' -ForegroundColor Green
-    Write-Host "Dort mit Strg+S als 'device-log.html' in diesen Ordner speichern:"
-    Write-Host "  $out"
-    $opened = $false
-    foreach ($browser in @(@{ Exe = 'chrome'; Url = 'chrome://device-log' }, @{ Exe = 'msedge'; Url = 'edge://device-log' })) {
-        try {
-            Start-Process $browser.Exe -ArgumentList $browser.Url
-            $opened = $true
-            break
-        } catch { }
-    }
-    if (-not $opened) { Write-Host '  Kein Chrome oder Edge gefunden, bitte chrome://device-log bzw. edge://device-log selbst öffnen.' -ForegroundColor Yellow }
+    # Chrome öffnet chrome://-Seiten nicht, wenn man sie beim Start übergibt. Deshalb von Hand in die Adresszeile.
+    Set-Clipboard -Value 'chrome://device-log'
+    Write-Host 'Browser-Protokoll:' -ForegroundColor Green
+    Write-Host '  1. Im Browser einen neuen Tab öffnen (Strg+T).'
+    Write-Host '  2. In die Adresszeile chrome://device-log einfügen (steht schon in der Zwischenablage, Strg+V) und Enter.'
+    Write-Host '     In Edge stattdessen edge://device-log eintippen.'
+    Write-Host "  3. Mit Strg+S als 'device-log.html' in diesen Ordner speichern:"
+    Write-Host "     $out"
     Read-Host 'Nach dem Speichern Enter drücken (oder einfach Enter zum Überspringen)'
 }
 
